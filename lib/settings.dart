@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'ai.dart';
 import 'alarm.dart';
 import 'core.dart';
 import 'home.dart';
@@ -38,12 +39,15 @@ Future<bool> applyBackup(String text) async {
 }
 
 String backupText() =>
-    jsonEncode({for (final k in prefs.getKeys()) k: prefs.get(k)});
+    jsonEncode({
+      for (final k in prefs.getKeys())
+        if (k != 'ai_key') k: prefs.get(k)
+    });
 
 class SettingsPage extends StatelessWidget {
   SettingsPage({super.key});
 
-  // رنگ‌های آیکون‌های اپ (مطابق فایل‌های آیکون)
+  // رنگ های آیکون های اپ (مطابق فایل های آیکون)
   static const iconChoices = [
     ('blue', 'آبی', Color(0xFF3C78FF), Color(0xFF143296)),
     ('green', 'سبز', Color(0xFF3CCD96), Color(0xFF0A6450)),
@@ -121,7 +125,7 @@ class SettingsPage extends StatelessWidget {
     final ok = await Native.saveFile(
         'clario-backup-${n.year}${two(n.month)}${two(n.day)}.json', backupText());
     if (c.mounted) {
-      toast(c, ok ? 'فایل بکاپ ذخیره شد ✅' : 'ذخیره‌ی فایل انجام نشد');
+      toast(c, ok ? 'فایل بکاپ ذخیره شد ✅' : 'ذخیره ی فایل انجام نشد');
     }
   }
 
@@ -145,17 +149,17 @@ class SettingsPage extends StatelessWidget {
           padding: EdgeInsets.fromLTRB(16, 0, 16, 60),
           children: [
             PageTitle('تنظیمات'),
-            section('همگام‌سازی و پشتیبان‌گیری'),
+            section('همگام سازی و پشتیبان گیری'),
             Glass(
               child: Column(children: [
-                row('backup', Color(0xFFFF9500), 'پشتیبان‌گیری آفلاین',
+                row('backup', Color(0xFFFF9500), 'پشتیبان گیری آفلاین',
                     'خروجی گرفتن فایل در حافظه گوشی', () => saveBackup(context)),
                 Divider(height: 1),
                 row('restore', Color(0xFF1FA67A), 'بازیابی از فایل',
                     'انتخاب فایل بکاپ از حافظه گوشی', () => loadBackup(context)),
                 Divider(height: 1),
-                row('note', Color(0xFF6E7585), 'کپی بکاپ در کلیپ‌بورد',
-                    'برای فرستادن به پیام‌های ذخیره‌شده', () async {
+                row('note', Color(0xFF6E7585), 'کپی بکاپ در کلیپ بورد',
+                    'برای فرستادن به پیام های ذخیره شده', () async {
                   await Clipboard.setData(ClipboardData(text: backupText()));
                   if (context.mounted) toast(context, 'بکاپ کپی شد');
                 }),
@@ -165,14 +169,14 @@ class SettingsPage extends StatelessWidget {
             Glass(
               child: Column(children: [
                 switchRow('palette', kAccent, 'تم بر اساس تنظیمات سیستم',
-                    'اگر روشن باشد، روشن/تیره را موبایل تعیین می‌کند', sysTheme.value,
+                    'اگر روشن باشد، روشن/تیره را موبایل تعیین می کند', sysTheme.value,
                     (v) {
                   sysTheme.value = v;
                   prefs.setBool('systheme', v);
                 }),
                 Divider(height: 1),
                 switchRow('moon', Color(0xFF5B6CFF), 'حالت تیره دستی',
-                    'فقط وقتی تم سیستم خاموش باشد فعال می‌شود', manualDark.value,
+                    'فقط وقتی تم سیستم خاموش باشد فعال می شود', manualDark.value,
                     sysTheme.value
                         ? null
                         : (v) {
@@ -181,7 +185,7 @@ class SettingsPage extends StatelessWidget {
                           }),
                 Divider(height: 1),
                 switchRow('search', Color(0xFF1F9AA6), 'نوار جستجوی هوشمند',
-                    'نمایش نوار جستجو بالای صفحه‌ی امروز', smartSearch.value, (v) {
+                    'نمایش نوار جستجو بالای صفحه ی امروز', smartSearch.value, (v) {
                   smartSearch.value = v;
                   prefs.setBool('smart', v);
                 }),
@@ -229,18 +233,18 @@ class SettingsPage extends StatelessWidget {
                 ]),
                 SizedBox(height: 8),
                 slider('widgets', Color(0xFF1F9AA6), 'غلظت شیشه',
-                    'چپ: کاملاً شفاف • راست: مات‌تر', glassLevel.value, 0, 1, (v) {
+                    'چپ: کاملاً شفاف • راست: مات تر', glassLevel.value, 0, 1, (v) {
                   glassLevel.value = v;
                   prefs.setDouble('glass', v);
                 }),
                 slider('settings', Color(0xFFFF9500), 'اندازه متن',
-                    'بزرگ‌تر یا کوچیک‌تر کردن نوشته‌ها', textScale.value, .85, 1.3, (v) {
+                    'بزرگ تر یا کوچیک تر کردن نوشته ها', textScale.value, .85, 1.3, (v) {
                   textScale.value = v;
                   prefs.setDouble('tscale', v);
                 }),
                 Divider(height: 1),
-                switchRow('sparkle', Color(0xFFAF52DE), 'انیمیشن پس‌زمینه',
-                    'حرکت آروم حباب‌ها پشت شیشه', animBg.value, (v) {
+                switchRow('sparkle', Color(0xFFAF52DE), 'انیمیشن پس زمینه',
+                    'حرکت آروم حباب ها پشت شیشه', animBg.value, (v) {
                   animBg.value = v;
                   prefs.setBool('anim', v);
                 }),
@@ -251,7 +255,7 @@ class SettingsPage extends StatelessWidget {
               child: Column(children: [
                 Align(
                   alignment: Alignment.centerRight,
-                  child: Text('آیکون برنامه را در صفحه‌ی اصلی گوشی عوض کنید',
+                  child: Text('آیکون برنامه را در صفحه ی اصلی گوشی عوض کنید',
                       style: TextStyle(
                           color: kSub, fontWeight: FontWeight.w700, fontSize: 13)),
                 ),
@@ -298,17 +302,17 @@ class SettingsPage extends StatelessWidget {
                 ]),
               ]),
             ),
-            section('صفحه امروز و آب‌وهوا'),
+            section('صفحه امروز و آب وهوا'),
             Glass(
               child: Column(children: [
-                row('widgets', kAccent, 'انتخاب ویجت‌ها',
-                    'اضافه/حذف ویجت با پیش‌نمایش و اندازه',
+                row('widgets', kAccent, 'انتخاب ویجت ها',
+                    'اضافه/حذف ویجت با پیش نمایش و اندازه',
                     () => showWidgetPicker(context)),
                 Divider(height: 1),
-                row('reset', Color(0xFF6E7585), 'بازنشانی چیدمان ویجت‌ها',
+                row('reset', Color(0xFF6E7585), 'بازنشانی چیدمان ویجت ها',
                     'برگرداندن به چیدمان اولیه', () {
                   resetLayout();
-                  toast(context, 'چیدمان ویجت‌ها بازنشانی شد');
+                  toast(context, 'چیدمان ویجت ها بازنشانی شد');
                 }),
                 Divider(height: 1),
                 row('sparkle', Color(0xFFFFB300), 'جمله انگیزشی جدید',
@@ -317,18 +321,18 @@ class SettingsPage extends StatelessWidget {
                   toast(context, quotes[quoteIdx % quotes.length]);
                 }),
                 Divider(height: 1),
-                row('pin', Color(0xFF1F9AA6), 'شهر آب‌وهوا',
+                row('pin', Color(0xFF1F9AA6), 'شهر آب وهوا',
                     cityNames[store.cityIdx], () => pickCity(context)),
               ]),
             ),
-            section('مدیریت آلارم‌ها'),
+            section('مدیریت آلارم ها'),
             Glass(
               child: Column(children: [
-                row('alarm', Color(0xFFE5484D), 'تاریخچه آلارم‌ها',
-                    'بررسی وضعیت آلارم‌ها',
+                row('alarm', Color(0xFFE5484D), 'تاریخچه آلارم ها',
+                    'بررسی وضعیت آلارم ها',
                     () => openPage(context, AlarmsPage())),
                 Divider(height: 1),
-                row('shield', Color(0xFF1FA67A), 'دسترسی‌های برنامه',
+                row('shield', Color(0xFF1FA67A), 'دسترسی های برنامه',
                     'اعلان، زمان دقیق، صفحه قفل و باتری',
                     () => openPage(context, PermissionsPage())),
                 Divider(height: 1),
@@ -340,19 +344,38 @@ class SettingsPage extends StatelessWidget {
                 }),
               ]),
             ),
+            section('هوش مصنوعی (Ai)'),
+            Glass(
+              child: Column(children: [
+                row('sparkle', Color(0xFF2F7BFF), 'سرویس و مدل هوش مصنوعی',
+                    aiReady()
+                        ? 'فعال ✓ • ${aiLabel()}'
+                        : 'هنوز کلیدی وارد نشده',
+                    () => showAiSettings(context, onDone: () => store.poke())),
+                Divider(height: 1),
+                row('send', Color(0xFF1F9AA6), 'ساخت کلید رایگان',
+                    'beatapi.io', () => Native.openUrl('https://beatapi.io')),
+                Divider(height: 1),
+                row('trash', kDanger, 'پاک کردن گفتگوی Ai',
+                    'تاریخچه ی گفتگو حذف می شه', () {
+                  prefs.remove('ai_chat');
+                  toast(context, 'گفتگوی Ai پاک شد');
+                }),
+              ]),
+            ),
             section('اطلاعات و پشتیبانی'),
             Glass(
               child: Column(children: [
                 row('info', Color(0xFF1F9AA6), 'درباره Clario',
-                    'رایگان، بدون تبلیغ و بدون ثبت‌نام',
+                    'رایگان، بدون تبلیغ و بدون ثبت نام',
                     () => openPage(context, AboutPage())),
                 Divider(height: 1),
-                row('send', Color(0xFF2AA5E0), 'درباره توسعه‌دهنده',
+                row('send', Color(0xFF2AA5E0), 'درباره توسعه دهنده',
                     'سازنده Clario را بیشتر بشناسید',
                     () => openPage(context, DeveloperPage())),
                 Divider(height: 1),
-                row('trash', kDanger, 'پاک‌کردن همه اطلاعات',
-                    'کارها، یادداشت‌ها و بقیه حذف می‌شن', () async {
+                row('trash', kDanger, 'پاک کردن همه اطلاعات',
+                    'کارها، یادداشت ها و بقیه حذف می شن', () async {
                   if (await confirm(context, 'همه اطلاعات برنامه پاک بشه؟')) {
                     for (final t in store.tasks) {
                       cancelTaskAlarm(t);
@@ -361,7 +384,7 @@ class SettingsPage extends StatelessWidget {
                     store.load();
                     applyUiPrefs();
                     store.poke();
-                    if (context.mounted) toast(context, 'همه‌چیز پاک شد');
+                    if (context.mounted) toast(context, 'همه چیز پاک شد');
                   }
                 }),
               ]),
@@ -399,14 +422,14 @@ class AboutPage extends StatelessWidget {
               Text('Clario',
                   style: TextStyle(fontSize: 26, fontWeight: FontWeight.w900)),
               SizedBox(height: 4),
-              Text('روزت، شفاف‌تر.',
+              Text('روزت، شفاف تر.',
                   style: TextStyle(
                       color: kAccent, fontWeight: FontWeight.w900, fontSize: 16)),
               SizedBox(height: 18),
               ClarioMascot(size: 150),
               SizedBox(height: 14),
               Text(
-                  'Clario برنامه‌ی رایگان مدیریت کارها، ویجت‌ها و ابزارهای روزانه‌ست؛ بدون تبلیغ و بدون ثبت‌نام. همه اطلاعات فقط روی گوشی خودت ذخیره می‌شه. آب‌وهوا از سرویس رایگان Open-Meteo گرفته می‌شه.',
+                  'Clario برنامه ی رایگان مدیریت کارها، ویجت ها و ابزارهای روزانه ست؛ بدون تبلیغ و بدون ثبت نام. همه اطلاعات فقط روی گوشی خودت ذخیره می شه. آب وهوا از سرویس رایگان Open-Meteo گرفته می شه.',
                   textAlign: TextAlign.center,
                   style: TextStyle(
                       color: kSub,
@@ -414,7 +437,7 @@ class AboutPage extends StatelessWidget {
                       height: 1.9,
                       fontSize: 14)),
               SizedBox(height: 14),
-              Text('نسخه ۲.۲',
+              Text('نسخه ۲.۵',
                   style: TextStyle(color: kSub, fontWeight: FontWeight.w800)),
             ]),
           ),
@@ -424,14 +447,14 @@ class AboutPage extends StatelessWidget {
   }
 }
 
-// ───────────────────────── درباره توسعه‌دهنده ─────────────────────────
+// ───────────────────────── درباره توسعه دهنده ─────────────────────────
 class DeveloperPage extends StatelessWidget {
   DeveloperPage({super.key});
 
   static const links = [
     ('megaphone', 'کانال تلگرام', 't.me/zicoflame', 'https://t.me/zicoflame', Color(0xFF2AA5E0)),
-    ('send', 'آیدی تلگرام توسعه‌دهنده', '@trippiezico', 'https://t.me/trippiezico', Color(0xFF2AA5E0)),
-    ('camera', 'اینستاگرام توسعه‌دهنده', '@trippiezico', 'https://www.instagram.com/trippiezico', Color(0xFFE0457B)),
+    ('send', 'آیدی تلگرام توسعه دهنده', '@trippiezico', 'https://t.me/trippiezico', Color(0xFF2AA5E0)),
+    ('camera', 'اینستاگرام توسعه دهنده', '@trippiezico', 'https://www.instagram.com/trippiezico', Color(0xFFE0457B)),
   ];
 
   Future<void> go(BuildContext c, String url) async {
@@ -447,7 +470,7 @@ class DeveloperPage extends StatelessWidget {
     return ListView(
       padding: EdgeInsets.fromLTRB(16, 0, 16, 40),
       children: [
-        PageTitle('درباره توسعه‌دهنده'),
+        PageTitle('درباره توسعه دهنده'),
         Glass(
           padding: EdgeInsets.fromLTRB(20, 24, 20, 24),
           child: SizedBox(

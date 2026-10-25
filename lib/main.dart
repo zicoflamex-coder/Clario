@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'ai.dart';
 import 'alarm.dart';
 import 'core.dart';
 import 'home.dart';
@@ -147,10 +148,10 @@ class _ShellState extends State<Shell> {
             backgroundColor: kSurface,
             shape:
                 RoundedRectangleBorder(borderRadius: BorderRadius.circular(26)),
-            title: Text('دسترسی‌های لازم',
+            title: Text('دسترسی های لازم',
                 style: TextStyle(fontWeight: FontWeight.w900)),
             content: Text(
-                'برای اینکه آلارم کارها و تایمرها حتی وقتی برنامه بسته‌ست به صدا دربیاد، Clario به اجازه اعلان‌ها و چند تنظیم دیگه نیاز داره. الان تنظیمشون می‌کنیم؟',
+                'برای اینکه آلارم کارها و تایمرها حتی وقتی برنامه بسته ست به صدا دربیاد، Clario به اجازه اعلان ها و چند تنظیم دیگه نیاز داره. الان تنظیمشون می کنیم؟',
                 style: TextStyle(height: 1.7)),
             actions: [
               TextButton(
@@ -202,49 +203,25 @@ class _ShellState extends State<Shell> {
               top: false,
               child: Padding(
                 padding: EdgeInsets.fromLTRB(16, 0, 16, 12),
-                child: Glass(
-                  radius: 34,
-                  padding: EdgeInsets.all(6),
-                  child: Row(children: [
-                    for (var i = 0; i < items.length; i++)
-                      Expanded(
-                        child: GestureDetector(
-                          behavior: HitTestBehavior.opaque,
-                          onTap: () => tabIdx.value = i,
-                          child: AnimatedContainer(
-                            duration: Duration(milliseconds: 240),
-                            curve: Curves.easeOutCubic,
-                            padding: EdgeInsets.symmetric(vertical: 8),
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(28),
-                              gradient: idx == i
-                                  ? LinearGradient(colors: [
-                                      kAccentLight.withAlpha(70),
-                                      kAccent.withAlpha(40)
-                                    ])
-                                  : null,
-                              border: idx == i
-                                  ? Border.all(color: wh(.8), width: 1)
-                                  : null,
-                            ),
-                            child: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  AppIcon(items[i].$1,
-                                      size: 26,
-                                      color: idx == i ? kAccent : kSub),
-                                  SizedBox(height: 3),
-                                  Text(items[i].$2,
-                                      maxLines: 1,
-                                      style: TextStyle(
-                                          fontSize: 11.5,
-                                          fontWeight: FontWeight.w900,
-                                          color: idx == i ? kAccent : kSub)),
-                                ]),
-                          ),
-                        ),
+                child: Stack(
+                  alignment: Alignment.topCenter,
+                  children: [
+                    Padding(
+                      padding: EdgeInsets.only(top: 34),
+                      child: Glass(
+                        radius: 34,
+                        padding: EdgeInsets.all(6),
+                        child: Row(children: [
+                          _NavItem(0, idx),
+                          _NavItem(1, idx),
+                          SizedBox(width: 78),
+                          _NavItem(2, idx),
+                          _NavItem(3, idx),
+                        ]),
                       ),
-                  ]),
+                    ),
+                    Positioned(top: 0, child: AiButton()),
+                  ],
                 ),
               ),
             ),
@@ -294,15 +271,58 @@ class _SplashGateState extends State<SplashGate> {
                             color: kAccent,
                             letterSpacing: 2)),
                     SizedBox(height: 8),
-                    Text('روزت، شفاف‌تر.',
+                    Text('روزت، شفاف تر.',
                         style: TextStyle(color: kSub, fontWeight: FontWeight.w800)),
                     SizedBox(height: 18),
-                    Text('v2.4',
+                    Text('v2.5',
                         style: TextStyle(color: kSub.withAlpha(150), fontSize: 12)),
                   ]),
                 ),
               ]),
             ),
+    );
+  }
+}
+
+
+class _NavItem extends StatelessWidget {
+  _NavItem(this.i, this.idx);
+  final int i;
+  final int idx;
+
+  @override
+  Widget build(BuildContext context) {
+    final items = _ShellState.items;
+    return Expanded(
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () => tabIdx.value = i,
+        child: AnimatedContainer(
+          duration: Duration(milliseconds: 240),
+          curve: Curves.easeOutCubic,
+          padding: EdgeInsets.symmetric(vertical: 8),
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(28),
+            gradient: idx == i
+                ? LinearGradient(colors: [
+                    kAccentLight.withAlpha(70),
+                    kAccent.withAlpha(40)
+                  ])
+                : null,
+            border: idx == i ? Border.all(color: wh(.8), width: 1) : null,
+          ),
+          child: Column(mainAxisSize: MainAxisSize.min, children: [
+            AppIcon(items[i].$1, size: 26, color: idx == i ? kAccent : kSub),
+            SizedBox(height: 3),
+            Text(items[i].$2,
+                maxLines: 1,
+                style: TextStyle(
+                    fontSize: 11.5,
+                    fontWeight: FontWeight.w900,
+                    color: idx == i ? kAccent : kSub)),
+          ]),
+        ),
+      ),
     );
   }
 }

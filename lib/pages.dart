@@ -9,7 +9,7 @@ import 'alarm.dart';
 import 'core.dart';
 import 'native.dart';
 
-// ───────────────────────── آب‌وهوا (Open-Meteo رایگان) ─────────────────────────
+// ───────────────────────── آب وهوا (Open-Meteo رایگان) ─────────────────────────
 const cityNames = [
   'تهران', 'مشهد', 'اصفهان', 'شیراز', 'تبریز', 'کرج', 'اهواز', 'رشت',
   'کرمان', 'یزد', 'ارومیه', 'قم', 'همدان', 'بندرعباس', 'کرمانشاه', 'زاهدان'
@@ -27,8 +27,8 @@ String wxText(int c) {
   if (c == 0) return 'صاف';
   if (c <= 2) return 'کمی ابری';
   if (c == 3) return 'ابری';
-  if (c == 45 || c == 48) return 'مه‌آلود';
-  if (c >= 51 && c <= 57) return 'نم‌نم باران';
+  if (c == 45 || c == 48) return 'مه آلود';
+  if (c >= 51 && c <= 57) return 'نم نم باران';
   if (c >= 61 && c <= 67) return 'بارانی';
   if (c >= 71 && c <= 77) return 'برفی';
   if (c >= 80 && c <= 82) return 'رگبار';
@@ -357,7 +357,7 @@ class TasksPage extends StatelessWidget {
                     child: Row(mainAxisSize: MainAxisSize.min, children: [
                       AppIcon('alarm', size: 22, color: kAccent),
                       SizedBox(width: 6),
-                      Text('آلارم‌ها',
+                      Text('آلارم ها',
                           style: TextStyle(
                               color: kAccent, fontWeight: FontWeight.w900)),
                     ]),
@@ -592,7 +592,7 @@ class _TaskFormState extends State<TaskForm> {
                         ),
                     ]),
                   ),
-                  label('چک‌لیست'),
+                  label('چک لیست'),
                   Glass(
                     child: Column(children: [
                       for (var i = 0; i < check.length; i++)
@@ -640,7 +640,7 @@ class _TaskFormState extends State<TaskForm> {
                       ]),
                     ]),
                   ),
-                  label('پیوست‌ها'),
+                  label('پیوست ها'),
                   Glass(
                     child: Column(children: [
                       GestureDetector(
@@ -688,7 +688,7 @@ class _TaskFormState extends State<TaskForm> {
                         ),
                     ]),
                   ),
-                  label('زمان‌بندی'),
+                  label('زمان بندی'),
                   Glass(
                     onTap: () async {
                       final d = await pickJDate(context, init: due);
@@ -806,7 +806,7 @@ class _TaskFormState extends State<TaskForm> {
                       ]),
                     ]),
                   ),
-                  label('دسته‌بندی'),
+                  label('دسته بندی'),
                   Glass(
                     child: Column(children: [
                       Row(children: [
@@ -1049,7 +1049,7 @@ class FinancePage extends StatelessWidget {
                     ClarioMascot(size: 90, mood: 'happy'),
                     SizedBox(height: 8),
                     Text(
-                        'هنوز هدفی نساختی. مثلا «خرید گوشی» یا «سفر» رو با مبلغ و مهلت بساز و کم‌کم واریز کن.',
+                        'هنوز هدفی نساختی. مثلا «خرید گوشی» یا «سفر» رو با مبلغ و مهلت بساز و کم کم واریز کن.',
                         textAlign: TextAlign.center,
                         style: TextStyle(
                             color: kSub,
@@ -1104,12 +1104,12 @@ class FinancePage extends StatelessWidget {
                                         fontSize: 17)),
                                 SizedBox(height: 3),
                                 Text(
-                                    'جمع‌شده: ${money(saved)} از ${money(target)}',
+                                    'جمع شده: ${money(saved)} از ${money(target)}',
                                     style: TextStyle(
                                         color: kSub,
                                         fontWeight: FontWeight.w700,
                                         fontSize: 12.5)),
-                                Text('باقی‌مانده: ${money(remain)} تومان',
+                                Text('باقی مانده: ${money(remain)} تومان',
                                     style: TextStyle(
                                         color: kSub,
                                         fontWeight: FontWeight.w700,
@@ -1167,7 +1167,7 @@ class FinancePage extends StatelessWidget {
                   ),
                 );
               }),
-            sec('تراکنش‌ها', null),
+            sec('تراکنش ها', null),
             if (store.txs.isEmpty)
               Padding(
                 padding: EdgeInsets.all(24),
@@ -1427,7 +1427,7 @@ class _AddTxSheetState extends State<AddTxSheet> {
   }
 }
 
-// ───────────────────────── صفحه آب‌وهوا ─────────────────────────
+// ───────────────────────── صفحه آب وهوا ─────────────────────────
 class WeatherPage extends StatelessWidget {
   WeatherPage({super.key});
 
@@ -1442,7 +1442,7 @@ class WeatherPage extends StatelessWidget {
   String aqiText(int a) {
     if (a <= 50) return 'پاک';
     if (a <= 100) return 'سالم (قابل قبول)';
-    if (a <= 150) return 'ناسالم برای گروه‌های حساس';
+    if (a <= 150) return 'ناسالم برای گروه های حساس';
     if (a <= 200) return 'ناسالم';
     return 'خیلی ناسالم';
   }
@@ -1686,7 +1686,7 @@ class WeatherPage extends StatelessWidget {
                           ),
                           Padding(
                             padding: EdgeInsets.fromLTRB(4, 22, 4, 10),
-                            child: Text('پیش‌بینی روزانه',
+                            child: Text('پیش بینی روزانه',
                                 style: TextStyle(
                                     fontSize: 20, fontWeight: FontWeight.w900)),
                           ),

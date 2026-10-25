@@ -10,7 +10,7 @@ import 'package:flutter/services.dart';
 import 'ui.dart';
 export 'ui.dart';
 
-// ───────────────────────── رنگ‌ها و ابزارهای کوچک ─────────────────────────
+// ───────────────────────── رنگ ها و ابزارهای کوچک ─────────────────────────
 
 
 const _faDigits = '۰۱۲۳۴۵۶۷۸۹';
@@ -41,7 +41,7 @@ const jMonths = [
   'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند'
 ];
 const wDays = [
-  'یکشنبه', 'دوشنبه', 'سه‌شنبه', 'چهارشنبه', 'پنجشنبه', 'جمعه', 'شنبه'
+  'یکشنبه', 'دوشنبه', 'سه شنبه', 'چهارشنبه', 'پنجشنبه', 'جمعه', 'شنبه'
 ];
 String wDay(DateTime d) => wDays[d.weekday % 7];
 
@@ -115,8 +115,8 @@ String jStr(DateTime d) {
   return '${fa(j[2])} ${jMonths[j[1] - 1]} ${fa(j[0])}';
 }
 
-// ───────────────────────── ذخیره‌سازی ─────────────────────────
-// ذخیره‌ی تنظیمات و داده‌ها (بدون پلاگین؛ فایل JSON داخل پوشه‌ی خصوصی اپ)
+// ───────────────────────── ذخیره سازی ─────────────────────────
+// ذخیره ی تنظیمات و داده ها (بدون پلاگین؛ فایل JSON داخل پوشه ی خصوصی اپ)
 class Prefs {
   Prefs._(this._m);
   final Map<String, dynamic> _m;
@@ -471,7 +471,7 @@ int habitStreak(List days) {
   return n;
 }
 
-// ───────────────────────── یادداشت‌ها ─────────────────────────
+// ───────────────────────── یادداشت ها ─────────────────────────
 class NotesPage extends StatelessWidget {
   NotesPage({super.key});
 
@@ -486,7 +486,7 @@ class NotesPage extends StatelessWidget {
       listenable: store,
       builder: (c, _) {
         return Column(children: [
-          PageTitle('یادداشت‌ها',
+          PageTitle('یادداشت ها',
               trailing: GIcon(Icons.add_rounded, () {
                 final n = <String, dynamic>{
                   'id': newId(),
@@ -644,7 +644,7 @@ class _NoteEditorState extends State<NoteEditor> {
   }
 }
 
-// ───────────────────────── مناسبت‌ها ─────────────────────────
+// ───────────────────────── مناسبت ها ─────────────────────────
 class EventsPage extends StatelessWidget {
   EventsPage({super.key});
 
@@ -657,7 +657,7 @@ class EventsPage extends StatelessWidget {
         final list = [...store.events];
         list.sort((a, b) => (a['date'] as String).compareTo(b['date'] as String));
         return Column(children: [
-          PageTitle('مناسبت‌ها',
+          PageTitle('مناسبت ها',
               trailing: GIcon(Icons.add_rounded, () {
                 showModalBottomSheet(
                   context: context,

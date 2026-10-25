@@ -179,7 +179,7 @@ class AlarmsPage extends StatelessWidget {
                   child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('بررسی دسترسی‌های آلارم',
+                        Text('بررسی دسترسی های آلارم',
                             style: TextStyle(
                                 fontWeight: FontWeight.w900, fontSize: 16)),
                         Text('برای اینکه آلارم حتما به صدا دربیاد',
@@ -205,7 +205,7 @@ class AlarmsPage extends StatelessWidget {
                           fontSize: 16,
                           fontWeight: FontWeight.w800)),
                   SizedBox(height: 6),
-                  Text('با + یکی از کارهات رو آلارم‌دار کن',
+                  Text('با + یکی از کارهات رو آلارم دار کن',
                       style: TextStyle(
                           color: kSub, fontWeight: FontWeight.w600)),
                 ]),
@@ -323,7 +323,7 @@ void toast(BuildContext c, String m) {
     ..showSnackBar(SnackBar(content: Text(m)));
 }
 
-// ───────────────────────── دسترسی‌ها ─────────────────────────
+// ───────────────────────── دسترسی ها ─────────────────────────
 class PermissionsPage extends StatefulWidget {
   PermissionsPage({super.key});
   @override
@@ -402,7 +402,7 @@ class _PermissionsPageState extends State<PermissionsPage>
                         fontWeight: FontWeight.w800,
                         fontSize: 12.5)),
               )
-            : GBtn('فعال‌سازی', act, primary: true),
+            : GBtn('فعال سازی', act, primary: true),
       ]),
     );
   }
@@ -412,15 +412,15 @@ class _PermissionsPageState extends State<PermissionsPage>
     return ListView(
       padding: EdgeInsets.fromLTRB(16, 0, 16, 40),
       children: [
-        PageTitle('دسترسی‌ها'),
+        PageTitle('دسترسی ها'),
         if (!Native.ok)
           Glass(
-              child: Text('این بخش فقط روی اندروید کار می‌کنه.',
+              child: Text('این بخش فقط روی اندروید کار می کنه.',
                   style: TextStyle(color: kSub, fontWeight: FontWeight.w700)))
         else
           Glass(
             child: Column(children: [
-              row('notif', 'bell', 'اعلان‌ها',
+              row('notif', 'bell', 'اعلان ها',
                   'لازم برای نمایش و پخش صدای آلارم', Color(0xFFFF9500),
                   () async {
                     await Native.requestNotif();
@@ -450,7 +450,7 @@ class _PermissionsPageState extends State<PermissionsPage>
           Padding(
             padding: EdgeInsets.symmetric(horizontal: 8),
             child: Text(
-                'آلارم‌های ثبت‌شده در سیستم الان: ${fa(alarmCount)}  (بعد از ساخت آلارم باید ۱ یا بیشتر باشه)',
+                'آلارم های ثبت شده در سیستم الان: ${fa(alarmCount)}  (بعد از ساخت آلارم باید ۱ یا بیشتر باشه)',
                 style: TextStyle(
                     color: kAccent, fontWeight: FontWeight.w800, fontSize: 13)),
           ),
@@ -474,7 +474,7 @@ class _PermissionsPageState extends State<PermissionsPage>
         Padding(
           padding: EdgeInsets.all(8),
           child: Text(
-              'نکته‌ها: ۱) تو شیائومی «شروع خودکار» رو روشن کن و تو برنامه‌های اخیر روی کارت Clario نگه دار و قفلش کن. ۲) صدای «آلارم» گوشی (نه صدای زنگ) نباید صفر باشه. ۳) حالت «مزاحم نشوید» با گزینه‌ی سکوت کامل آلارم رو هم قطع می‌کنه.',
+              'نکته ها: ۱) تو شیائومی «شروع خودکار» رو روشن کن و تو برنامه های اخیر روی کارت Clario نگه دار و قفلش کن. ۲) صدای «آلارم» گوشی (نه صدای زنگ) نباید صفر باشه. ۳) حالت «مزاحم نشوید» با گزینه ی سکوت کامل آلارم رو هم قطع می کنه.',
               style: TextStyle(
                   color: kSub,
                   fontWeight: FontWeight.w600,

@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:flutter/services.dart';
 
-// پل ارتباطی با اندروید برای آلارم واقعی و دسترسی‌ها
+// پل ارتباطی با اندروید برای آلارم واقعی و دسترسی ها
 class Native {
   static const MethodChannel _ch = MethodChannel('clario/native');
   static bool get ok => Platform.isAndroid;

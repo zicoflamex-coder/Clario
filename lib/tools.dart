@@ -25,7 +25,7 @@ String fmtHms(int ms) {
   return fa(h > 0 ? '${two(h)}:${two(m)}:${two(s)}' : '${two(m)}:${two(s)}');
 }
 
-// دکمه گرد با آیکون طراحی‌شده
+// دکمه گرد با آیکون طراحی شده
 Widget circleBtn(String icon, VoidCallback f,
     {bool primary = false, double size = 64}) {
   return GestureDetector(
@@ -60,7 +60,7 @@ Widget circleBtn(String icon, VoidCallback f,
   );
 }
 
-// ───────────────────────── کنترلرهای سراسری (با رفتن به صفحه دیگه هم ادامه می‌دن) ─────────────────────────
+// ───────────────────────── کنترلرهای سراسری (با رفتن به صفحه دیگه هم ادامه می دن) ─────────────────────────
 class PomoCtl extends ChangeNotifier {
   List<int> mins = [25, 5, 15];
   bool auto = true;
@@ -364,7 +364,7 @@ class PomodoroPage extends StatelessWidget {
                     ),
                 ]),
                 SizedBox(height: 8),
-                Text('جلسه‌های تمرکز امروز: ${fa(pomo.doneToday)}',
+                Text('جلسه های تمرکز امروز: ${fa(pomo.doneToday)}',
                     style: TextStyle(color: kSub, fontWeight: FontWeight.w800)),
               ]),
             ),
@@ -388,7 +388,7 @@ class PomodoroPage extends StatelessWidget {
             Padding(
               padding: EdgeInsets.all(8),
               child: Text(
-                  'وقتی زمان تموم بشه، حتی اگه برنامه بسته باشه آلارم به صدا درمیاد (دسترسی‌ها رو از تنظیمات چک کن).',
+                  'وقتی زمان تموم بشه، حتی اگه برنامه بسته باشه آلارم به صدا درمیاد (دسترسی ها رو از تنظیمات چک کن).',
                   style: TextStyle(
                       color: kSub,
                       fontWeight: FontWeight.w600,
@@ -596,7 +596,7 @@ class StopwatchPage extends StatelessWidget {
   }
 }
 
-// ───────────────────────── عادت‌ساز ─────────────────────────
+// ───────────────────────── عادت ساز ─────────────────────────
 class HabitsPage extends StatelessWidget {
   HabitsPage({super.key});
 
@@ -621,7 +621,7 @@ class HabitsPage extends StatelessWidget {
         return ListView(
           padding: EdgeInsets.fromLTRB(16, 0, 16, 40),
           children: [
-            PageTitle('عادت‌ساز',
+            PageTitle('عادت ساز',
                 trailing: GIcon(Icons.add_rounded, () async {
                   final v = await askText(c, 'عادت جدید',
                       hint: 'مثلا: مطالعه ۲۰ دقیقه');
@@ -748,7 +748,7 @@ class HabitsPage extends StatelessWidget {
               ),
             if (store.habits.isNotEmpty)
               Center(
-                  child: Text('روی دایره‌ها بزن تا روزهای قبل رو هم ویرایش کنی',
+                  child: Text('روی دایره ها بزن تا روزهای قبل رو هم ویرایش کنی',
                       style: TextStyle(color: kSub, fontSize: 11.5))),
           ],
         );
@@ -1031,7 +1031,7 @@ class ToolsPage extends StatelessWidget {
                       Text('مدیریت کارها',
                           style: TextStyle(
                               fontSize: 20, fontWeight: FontWeight.w900)),
-                      Text('کارهات، اولویت‌ها و آلارم‌ها',
+                      Text('کارهات، اولویت ها و آلارم ها',
                           style: TextStyle(
                               color: kSub,
                               fontWeight: FontWeight.w700,
@@ -1050,21 +1050,21 @@ class ToolsPage extends StatelessWidget {
             childAspectRatio: 1.22,
             children: [
               tile(context, 'pomodoro', Color(0xFFFF5A5F), 'پومودورو',
-                  'تمرکز زمان‌بندی‌شده', PomodoroPage()),
-              tile(context, 'habit', Color(0xFF1FA67A), 'عادت‌ساز',
-                  'عادت‌های روزانه‌تو بساز', HabitsPage()),
+                  'تمرکز زمان بندی شده', PomodoroPage()),
+              tile(context, 'habit', Color(0xFF1FA67A), 'عادت ساز',
+                  'عادت های روزانه تو بساز', HabitsPage()),
               tile(context, 'event', Color(0xFFAF52DE), 'رویدادها',
-                  'برنامه‌های مهمتو ثبت کن', EventsPage()),
+                  'برنامه های مهمتو ثبت کن', EventsPage()),
               tile(context, 'calendar', Color(0xFF1F9AA6), 'تقویم',
                   'روزهای مهمتو ببین', CalendarPage()),
-              tile(context, 'note', Color(0xFFFFB300), 'یادداشت‌ها',
-                  'هرچی می‌خوای بنویس', NotesPage()),
+              tile(context, 'note', Color(0xFFFFB300), 'یادداشت ها',
+                  'هرچی می خوای بنویس', NotesPage()),
               tile(context, 'finance', Color(0xFF2E8B57), 'مالی',
-                  'خرج‌ودخلتو مدیریت کن', FinancePage()),
+                  'خرج ودخلتو مدیریت کن', FinancePage()),
               tile(context, 'timer', Color(0xFF3B8EEA), 'تایمر',
                   'شمارش معکوس', TimerPage()),
               tile(context, 'stopwatch', Color(0xFFFF9500), 'کرنومتر',
-                  'زمان‌سنج با دور', StopwatchPage()),
+                  'زمان سنج با دور', StopwatchPage()),
               tile(context, 'alarm', Color(0xFFE5484D), 'آلارم کارها',
                   'یادآوری با صدای آلارم', AlarmsPage()),
               tile(context, 'settings', Color(0xFF6E7585), 'تنظیمات',

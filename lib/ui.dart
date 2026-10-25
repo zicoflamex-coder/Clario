@@ -3,7 +3,7 @@ import 'dart:ui';
 
 import 'package:flutter/material.dart';
 
-// ───────────────────────── تم‌ها ─────────────────────────
+// ───────────────────────── تم ها ─────────────────────────
 class ThemeDef {
   const ThemeDef(this.name, this.dark, this.accent, this.accent2);
   final String name;
@@ -16,7 +16,7 @@ const themeDefs = [
   ThemeDef('آبی', false, Color(0xFF2F7BFF), Color(0xFF6EA8FF)),
   ThemeDef('سبز', false, Color(0xFF1FA97A), Color(0xFF5FD3A8)),
   ThemeDef('بنفش', false, Color(0xFF7C4DDB), Color(0xFFA98BEA)),
-  ThemeDef('سرمه‌ای', false, Color(0xFF2B4A9B), Color(0xFF4F73C9)),
+  ThemeDef('سرمه ای', false, Color(0xFF2B4A9B), Color(0xFF4F73C9)),
   ThemeDef('مشکی', false, Color(0xFF1C1C1E), Color(0xFF5B5C63)),
   ThemeDef('نارنجی', false, Color(0xFFFF7A1A), Color(0xFFFFA866)),
   ThemeDef('صورتی', false, Color(0xFFE0457B), Color(0xFFF08CAE)),
@@ -54,7 +54,7 @@ Color get kBg => isDark
     : Color.lerp(Colors.white, tdef.accent, .05)!;
 Color get kDanger => const Color(0xFFE5484D);
 
-// سفید نیمه‌شفاف؛ در تم تیره کم‌رنگ‌تره
+// سفید نیمه شفاف؛ در تم تیره کم رنگ تره
 Color wh(double o) => isDark
     ? Color.fromRGBO(255, 255, 255, o * .16)
     : Color.fromRGBO(255, 255, 255, o);
@@ -255,7 +255,7 @@ class _BackdropState extends State<Backdrop>
   }
 }
 
-// ───────────────────────── آیکون‌های طراحی‌شده ─────────────────────────
+// ───────────────────────── آیکون های طراحی شده ─────────────────────────
 class AppIcon extends StatelessWidget {
   const AppIcon(this.name, {super.key, this.size = 24, this.color, this.fill});
   final String name;
@@ -776,7 +776,7 @@ class _MascotPainter extends CustomPainter {
     cv.drawOval(
         Rect.fromCenter(center: Offset(.5 * w, .975 * h), width: .46 * w, height: .05 * h),
         Paint()..color = Colors.black.withAlpha(36));
-    // بدنه شیشه‌ای
+    // بدنه شیشه ای
     cv.drawPath(
         body,
         Paint()
@@ -799,7 +799,7 @@ class _MascotPainter extends CustomPainter {
         Paint()..color = Colors.white.withAlpha(125));
     cv.restore();
     cv.drawCircle(Offset(.30 * w, .64 * h), .018 * w, Paint()..color = Colors.white.withAlpha(150));
-    // چشم‌ها
+    // چشم ها
     final ink = Paint()..color = const Color(0xFF14224A);
     final line = Paint()
       ..style = PaintingStyle.stroke
@@ -832,11 +832,11 @@ class _MascotPainter extends CustomPainter {
             ..quadraticBezierTo(.5 * w, .80 * h, .57 * w, .715 * h),
           line);
     }
-    // گونه‌ها
+    // گونه ها
     final cheek = Paint()..color = const Color(0xFFFF7FA8).withAlpha(105);
     cv.drawCircle(Offset(.29 * w, .72 * h), .045 * w, cheek);
     cv.drawCircle(Offset(.71 * w, .72 * h), .045 * w, cheek);
-    // ستاره‌های درخشان
+    // ستاره های درخشان
     final sp = Paint()..color = Colors.white;
     final spl = Paint()
       ..style = PaintingStyle.stroke
@@ -852,7 +852,7 @@ class _MascotPainter extends CustomPainter {
   bool shouldRepaint(_MascotPainter o) => o.mood != mood || o.a != a || o.a2 != a2;
 }
 
-// لوگو: مربع شیشه‌ای با قطره و حرف C
+// لوگو: مربع شیشه ای با قطره و حرف C
 class ClarioLogo extends StatelessWidget {
   const ClarioLogo({super.key, this.size = 64});
   final double size;

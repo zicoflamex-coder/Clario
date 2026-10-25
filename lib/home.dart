@@ -159,7 +159,7 @@ class _SearchBoxState extends State<SearchBox> {
               },
               textInputAction: TextInputAction.search,
               decoration: InputDecoration(
-                  hintText: 'جستجو در کارها، یادداشت‌ها و...',
+                  hintText: 'جستجو در کارها، یادداشت ها و...',
                   border: InputBorder.none),
             ),
           ),
@@ -182,7 +182,7 @@ class _SearchBoxState extends State<SearchBox> {
               if (res.isEmpty)
                 Padding(
                   padding: EdgeInsets.all(14),
-                  child: Text('نتیجه‌ای پیدا نشد',
+                  child: Text('نتیجه ای پیدا نشد',
                       style: TextStyle(
                           color: kSub, fontWeight: FontWeight.w700)),
                 ),
@@ -244,7 +244,7 @@ class _SearchBoxState extends State<SearchBox> {
   }
 }
 
-// ───────────────────────── محتوای ویجت‌ها ─────────────────────────
+// ───────────────────────── محتوای ویجت ها ─────────────────────────
 Widget wTitle(String icon, String text) => Row(children: [
       AppIcon(icon, size: 20, color: kAccent),
       SizedBox(width: 7),
@@ -564,7 +564,7 @@ Widget tasksTile(int s) {
                 overflow: TextOverflow.ellipsis,
                 style: TextStyle(color: kSub, fontWeight: FontWeight.w700)),
           if (pending.isEmpty)
-            Text('همه‌چیز تموم شده 🎉',
+            Text('همه چیز تموم شده 🎉',
                 style: TextStyle(color: kSub, fontWeight: FontWeight.w700)),
         ]),
   );
@@ -680,7 +680,7 @@ Widget eventTile(int s) {
   final e = up.first;
   if (s == 2) {
     return Column(children: [
-      wTitle('event', 'مناسبت‌های بعدی'),
+      wTitle('event', 'مناسبت های بعدی'),
       SizedBox(height: 8),
       Expanded(
         child: ListView(padding: EdgeInsets.zero, children: [
@@ -761,9 +761,9 @@ Widget habitsTile(int s) {
   final done = hs.where((h) => (h['days'] as List).contains(today)).length;
   if (hs.isEmpty) {
     return Column(children: [
-      wTitle('habit', 'عادت‌های روزانه'),
+      wTitle('habit', 'عادت های روزانه'),
       Spacer(),
-      Text('عادتی نساختی؛ از ابزارها > عادت‌ساز',
+      Text('عادتی نساختی؛ از ابزارها > عادت ساز',
           textAlign: TextAlign.center,
           style: TextStyle(color: kSub, fontWeight: FontWeight.w700)),
       Spacer(),
@@ -771,7 +771,7 @@ Widget habitsTile(int s) {
   }
   if (s == 0) {
     return Column(children: [
-      wTitle('habit', 'عادت‌ها'),
+      wTitle('habit', 'عادت ها'),
       Spacer(),
       Ring(done / hs.length,
           size: 76,
@@ -786,7 +786,7 @@ Widget habitsTile(int s) {
   }
   final cnt = s == 1 ? 3 : 7;
   return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-    wTitle('habit', 'عادت‌های روزانه  •  ${fa(done)} از ${fa(hs.length)}'),
+    wTitle('habit', 'عادت های روزانه  •  ${fa(done)} از ${fa(hs.length)}'),
     SizedBox(height: 6),
     Expanded(
       child: ListView(padding: EdgeInsets.zero, children: [
@@ -1003,7 +1003,7 @@ Widget worldTile(int s) {
   String lt(int l) => l == 0 ? 'امروز' : '${fa(l)} روز دیگر';
   if (s == 2) {
     return Column(children: [
-      wTitle('globe', 'مناسبت‌های جهانی'),
+      wTitle('globe', 'مناسبت های جهانی'),
       SizedBox(height: 8),
       Expanded(
         child: ListView(padding: EdgeInsets.zero, children: [
@@ -1056,7 +1056,7 @@ Widget worldTile(int s) {
   ]);
 }
 
-// ───────────────────────── انتخاب ویجت با پیش‌نمایش واقعی ─────────────────────────
+// ───────────────────────── انتخاب ویجت با پیش نمایش واقعی ─────────────────────────
 void showWidgetPicker(BuildContext context) {
   showModalBottomSheet(
     context: context,
@@ -1160,7 +1160,7 @@ void showWidgetPicker(BuildContext context) {
                     child: Column(children: [
                       Text('انتخاب ویجت',
                           style: TextStyle(fontSize: 22, fontWeight: FontWeight.w900)),
-                      Text('پیش‌نمایش واقعی ویجت‌ها • بزن تا اضافه/حذف بشه',
+                      Text('پیش نمایش واقعی ویجت ها • بزن تا اضافه/حذف بشه',
                           style: TextStyle(
                               color: kSub, fontWeight: FontWeight.w600, fontSize: 12.5)),
                     ]),
@@ -1174,7 +1174,7 @@ void showWidgetPicker(BuildContext context) {
                   }),
                 ),
                 Divider(),
-                sec('ویجت‌های مربعی (۱×۱)'),
+                sec('ویجت های مربعی (۱×۱)'),
                 for (var i = 0; i < ids.length; i += 2)
                   Padding(
                     padding: EdgeInsets.only(bottom: 18),
@@ -1184,10 +1184,10 @@ void showWidgetPicker(BuildContext context) {
                       Expanded(child: i + 1 < ids.length ? item(ids[i + 1], 0) : SizedBox()),
                     ]),
                   ),
-                sec('ویجت‌های عرضی (۱×۲)'),
+                sec('ویجت های عرضی (۱×۲)'),
                 for (final id in ids)
                   Padding(padding: EdgeInsets.only(bottom: 18), child: item(id, 1)),
-                sec('ویجت‌های بزرگ (۲×۲)'),
+                sec('ویجت های بزرگ (۲×۲)'),
                 for (final id in bigIds)
                   Padding(padding: EdgeInsets.only(bottom: 18), child: item(id, 2)),
               ],
@@ -1416,7 +1416,7 @@ class _TodayPageState extends State<TodayPage> {
                     child: Row(children: [
                       Expanded(
                         child: Text(
-                            'حالت ویرایش: ویجت‌ها رو بکش و جابه‌جا کن. با دکمه اندازه، کوچک/عریض/بزرگ می‌شن.',
+                            'حالت ویرایش: ویجت ها رو بکش و جابه جا کن. با دکمه اندازه، کوچک/عریض/بزرگ می شن.',
                             style: TextStyle(
                                 color: kSub,
                                 fontWeight: FontWeight.w700,
