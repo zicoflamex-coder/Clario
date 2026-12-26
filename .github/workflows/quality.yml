@@ -4,28 +4,29 @@ on:
   pull_request:
     branches: [main, clario/phase-1-hardening]
   push:
-    branches: [main]
+    branches: [main, 'clario/**']
   workflow_dispatch:
 
 permissions:
   contents: read
 
+concurrency:
+  group: quality-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   analyze:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
-
       - uses: subosito/flutter-action@v2
         with:
           channel: stable
           cache: true
-
       - name: Resolve dependencies
         run: flutter pub get
-
       - name: Analyze Dart code
         run: flutter analyze --no-pub --no-fatal-infos
-
       - name: Run unit tests
         run: flutter test --no-pub
