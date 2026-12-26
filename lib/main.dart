@@ -56,7 +56,14 @@ Future<void> main() async {
       return;
     }
     runApp(ClarioApp());
-  }, (e, st) {});
+  }, (e, st) {
+    FlutterError.reportError(FlutterErrorDetails(
+      exception: e,
+      stack: st,
+      library: 'Clario async runtime',
+      context: ErrorDescription('while handling an uncaught asynchronous error'),
+    ));
+  });
 }
 
 class ClarioApp extends StatefulWidget {
