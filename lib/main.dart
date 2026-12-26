@@ -80,14 +80,24 @@ class _ClarioAppState extends State<ClarioApp> with WidgetsBindingObserver {
   }
 
   @override
-  void dispose() {
-    WidgetsBinding.instance.removeObserver(this);
-    super.dispose();
+  void didChangePlatformBrightness() {
+    if (sysTheme.value) setState(() {});
   }
 
   @override
-  void didChangePlatformBrightness() {
-    if (sysTheme.value) setState(() {});
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.inactive ||
+        state == AppLifecycleState.paused ||
+        state == AppLifecycleState.detached) {
+      unawaited(prefs.flush());
+    }
+  }
+
+  @override
+  void dispose() {
+    unawaited(prefs.flush());
+    WidgetsBinding.instance.removeObserver(this);
+    super.dispose();
   }
 
   @override
