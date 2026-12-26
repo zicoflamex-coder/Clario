@@ -2,7 +2,7 @@ name: Code Quality
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, clario/phase-1-hardening]
   push:
     branches: [main]
   workflow_dispatch:
