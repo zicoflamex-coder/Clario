@@ -52,6 +52,7 @@ class _SmartAddSheetState extends State<SmartAddSheet> {
         {'role': 'system', 'content': 'متن فارسی را به پیشنهاد ثبت یک کار تبدیل کن. فقط JSON با کلیدهای title, note, priority, category, due برگردان. title رشته ضروری، note رشته، priority عدد 0 تا 2، category عدد 0 تا 5، due تاریخ میلادی YYYY-MM-DD یا رشته خالی. موعد را فقط از تاریخ صریح یا تاریخ نسبی کاملاً روشن استخراج کن؛ در غیر این صورت خالی بگذار. هیچ آلارم، هزینه، مکان یا چک‌لیستی نساز. امروز ${dk(DateTime.now())} است.'},
         {'role': 'user', 'content': input.text.trim()},
       ]);
+      if (!mounted) return;
       final data = jsonDecode(_jsonOnly(reply.text)) as Map<String, dynamic>;
       final proposedTitle = (data['title'] ?? '').toString().trim();
       if (proposedTitle.isEmpty) throw FormatException('عنوان کار تشخیص داده نشد.');
@@ -109,7 +110,7 @@ class _SmartAddSheetState extends State<SmartAddSheet> {
         SizedBox(height: 4),
         Text('برای تحلیل، متن درخواست به سرویس هوش مصنوعی انتخاب‌شده ارسال می‌شود.', style: TextStyle(color: kSub, fontSize: 11, height: 1.5)),
         SizedBox(height: 12),
-        TextField(controller: input, minLines: 2, maxLines: 4, decoration: dec('چه کاری باید انجام شود؟', hint: 'مثلاً فردا با علی تماس بگیر و درباره پروژه صحبت کن')),
+        TextField(controller: input, minLines: 2, maxLines: 4, maxLength: 1000, decoration: dec('چه کاری باید انجام شود؟', hint: 'مثلاً فردا با علی تماس بگیر و درباره پروژه صحبت کن')),
         SizedBox(height: 12),
         SizedBox(height: 48, child: FilledButton.icon(
           onPressed: loading ? null : generate,
