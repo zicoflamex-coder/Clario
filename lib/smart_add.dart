@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'ai.dart';
 import 'alarm.dart';
 import 'core.dart';
+import 'task_utils.dart';
 
 const _smartCategories = ['شخصی', 'کار', 'مطالعه', 'خرید', 'سلامت', 'سفر'];
 const _smartPriorities = ['پایین', 'متوسط', 'بالا'];
@@ -55,7 +56,7 @@ class _SmartAddSheetState extends State<SmartAddSheet> {
       final proposedTitle = (data['title'] ?? '').toString().trim();
       if (proposedTitle.isEmpty) throw FormatException('عنوان کار تشخیص داده نشد.');
       final proposedDue = (data['due'] ?? '').toString().trim();
-      if (proposedDue.isNotEmpty && (!RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(proposedDue) || DateTime.tryParse(proposedDue) == null)) {
+      if (proposedDue.isNotEmpty && !isValidIsoDate(proposedDue)) {
         throw FormatException('تاریخ پیشنهادی معتبر نیست.');
       }
       title.text = proposedTitle;
@@ -64,14 +65,17 @@ class _SmartAddSheetState extends State<SmartAddSheet> {
       priority = (data['priority'] is num ? (data['priority'] as num).toInt() : 1).clamp(0, 2).toInt();
       category = (data['category'] is num ? (data['category'] as num).toInt() : 0).clamp(0, 5).toInt();
       setState(() => preview = true);
-    } catch (e) { setState(() => error = 'ساخت پیشنهاد ناموفق بود: $e'); }
-    finally { if (mounted) setState(() => loading = false); }
+    } catch (e) {
+      if (mounted) setState(() => error = 'ساخت پیشنهاد ناموفق بود: $e');
+    } finally {
+      if (mounted) setState(() => loading = false);
+    }
   }
 
   void save() {
     final name = title.text.trim(), date = due.text.trim();
     if (name.isEmpty) { setState(() => error = 'عنوان کار را وارد کن.'); return; }
-    if (date.isNotEmpty && (!RegExp(r'^\d{4}-\d{2}-\d{2}$').hasMatch(date) || DateTime.tryParse(date) == null)) {
+    if (date.isNotEmpty && !isValidIsoDate(date)) {
       setState(() => error = 'تاریخ باید به شکل YYYY-MM-DD باشد.'); return;
     }
     final task = <String, dynamic>{
@@ -102,6 +106,8 @@ class _SmartAddSheetState extends State<SmartAddSheet> {
           IconButton(onPressed: () => Navigator.pop(context), icon: Icon(Icons.close_rounded)),
         ]),
         Text('متن را طبیعی بنویس؛ قبل از ذخیره، پیشنهاد را بررسی و اصلاح می‌کنی.', style: TextStyle(color: kSub, height: 1.6)),
+        SizedBox(height: 4),
+        Text('برای تحلیل، متن درخواست به سرویس هوش مصنوعی انتخاب‌شده ارسال می‌شود.', style: TextStyle(color: kSub, fontSize: 11, height: 1.5)),
         SizedBox(height: 12),
         TextField(controller: input, minLines: 2, maxLines: 4, decoration: dec('چه کاری باید انجام شود؟', hint: 'مثلاً فردا با علی تماس بگیر و درباره پروژه صحبت کن')),
         SizedBox(height: 12),
