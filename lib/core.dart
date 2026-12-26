@@ -261,16 +261,57 @@ class Store extends ChangeNotifier {
   List<Map<String, dynamic>> tasks = [], notes = [], events = [], habits = [], txs = [], goals = [];
   int cityIdx = 0;
 
-  List<Map<String, dynamic>> _l(String k) {
-    final s = prefs.getString(k);
-    if (s == null) return [];
-    try {
-      return (jsonDecode(s) as List)
+  List<Map<String, dynamic>> _decodeList(String raw) =>
+      (jsonDecode(raw) as List)
           .map((e) => Map<String, dynamic>.from(e as Map))
           .toList();
-    } catch (_) {
+
+  List<Map<String, dynamic>> _l(String k) {
+    final raw = prefs.getString(k);
+    if (raw == null) return [];
+    try {
+      return _decodeList(raw);
+    } catch (e, st) {
+      // Never silently discard a damaged current payload. Preserve it and
+      // attempt recovery from the last known-good snapshot.
+      prefs.setString('corrupt_$k', raw);
+      final backup = prefs.getString('backup_$k');
+      if (backup != null) {
+        try {
+          final recovered = _decodeList(backup);
+          prefs.setString(k, backup);
+          FlutterError.reportError(FlutterErrorDetails(
+            exception: e,
+            stack: st,
+            library: 'Clario data recovery',
+            context: ErrorDescription('recovered $k from its previous snapshot'),
+          ));
+          return recovered;
+        } catch (_) {
+          // Keep both payloads for a future/manual recovery path.
+        }
+      }
+      FlutterError.reportError(FlutterErrorDetails(
+        exception: e,
+        stack: st,
+        library: 'Clario data recovery',
+        context: ErrorDescription('could not decode $k; damaged data was preserved'),
+      ));
       return [];
     }
+  }
+
+  void _persistList(String key, List<Map<String, dynamic>> value) {
+    final previous = prefs.getString(key);
+    if (previous != null) {
+      try {
+        _decodeList(previous);
+        prefs.setString('backup_$key', previous);
+      } catch (_) {
+        // Do not overwrite a known-good backup with malformed data.
+      }
+    }
+    prefs.setString(key, jsonEncode(value));
   }
 
   void load() {
@@ -290,12 +331,12 @@ class Store extends ChangeNotifier {
   }
 
   void save() {
-    prefs.setString('tasks', jsonEncode(tasks));
-    prefs.setString('notes', jsonEncode(notes));
-    prefs.setString('events', jsonEncode(events));
-    prefs.setString('habits', jsonEncode(habits));
-    prefs.setString('txs', jsonEncode(txs));
-    prefs.setString('goals', jsonEncode(goals));
+    _persistList('tasks', tasks);
+    _persistList('notes', notes);
+    _persistList('events', events);
+    _persistList('habits', habits);
+    _persistList('txs', txs);
+    _persistList('goals', goals);
     notifyListeners();
   }
 
