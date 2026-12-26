@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'alarm.dart';
+import 'smart_add.dart';
 import 'core.dart';
 import 'native.dart';
 
@@ -345,6 +346,19 @@ class TasksPage extends StatelessWidget {
                     child: Text('لیست کارها',
                         style: TextStyle(
                             fontSize: 24, fontWeight: FontWeight.w900))),
+                GestureDetector(
+                  onTap: () => showSmartAdd(c),
+                  child: Container(
+                    padding: EdgeInsets.symmetric(horizontal: 12, vertical: 9),
+                    decoration: BoxDecoration(borderRadius: BorderRadius.circular(20), color: kAccent.withAlpha(28)),
+                    child: Row(mainAxisSize: MainAxisSize.min, children: [
+                      Icon(Icons.auto_awesome_rounded, size: 19, color: kAccent),
+                      SizedBox(width: 5),
+                      Text('هوشمند', style: TextStyle(color: kAccent, fontWeight: FontWeight.w900)),
+                    ]),
+                  ),
+                ),
+                SizedBox(width: 6),
                 GestureDetector(
                   onTap: () => openPage(c, AlarmsPage()),
                   child: Container(
