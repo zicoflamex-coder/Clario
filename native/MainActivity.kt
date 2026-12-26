@@ -86,19 +86,27 @@ class MainActivity : FlutterActivity() {
                     }
                     "prefsRead" -> {
                         val t = try {
-                            File(filesDir, "clario_prefs.json").readText(Charsets.UTF_8)
+                            android.util.AtomicFile(File(filesDir, "clario_prefs.json"))
+                                .openRead()
+                                .bufferedReader(Charsets.UTF_8)
+                                .use { it.readText() }
                         } catch (e: Exception) {
                             ""
                         }
                         result.success(t)
                     }
                     "prefsWrite" -> {
+                        val atomic = android.util.AtomicFile(File(filesDir, "clario_prefs.json"))
                         try {
-                            val f = File(filesDir, "clario_prefs.json")
-                            val tmp = File(filesDir, "clario_prefs.tmp")
-                            tmp.writeText(call.argument<String>("text") ?: "", Charsets.UTF_8)
-                            if (f.exists()) f.delete()
-                            result.success(tmp.renameTo(f))
+                            val stream = atomic.startWrite()
+                            try {
+                                stream.write((call.argument<String>("text") ?: "").toByteArray(Charsets.UTF_8))
+                                atomic.finishWrite(stream)
+                                result.success(true)
+                            } catch (e: Exception) {
+                                atomic.failWrite(stream)
+                                result.success(false)
+                            }
                         } catch (e: Exception) {
                             result.success(false)
                         }

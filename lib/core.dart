@@ -131,21 +131,56 @@ class Prefs {
         if (s != null && s.isNotEmpty) {
           m = Map<String, dynamic>.from(jsonDecode(s) as Map);
         }
-      } catch (_) {}
+      } catch (e, st) {
+        FlutterError.reportError(FlutterErrorDetails(
+          exception: e,
+          stack: st,
+          library: 'Clario preferences',
+          context: ErrorDescription('while loading local preferences'),
+        ));
+      }
     }
     return Prefs._(m);
   }
 
+  Future<void> _writeQueue = Future<void>.value();
+
   void _save() {
     _t?.cancel();
-    _t = Timer(const Duration(milliseconds: 120), _flush);
+    _t = Timer(const Duration(milliseconds: 120), () {
+      unawaited(_flush());
+    });
+  }
+
+  Future<void> flush() async {
+    _t?.cancel();
+    _t = null;
+    await _flush();
   }
 
   Future<void> _flush() async {
     if (!Platform.isAndroid) return;
-    try {
-      await _ch.invokeMethod('prefsWrite', {'text': jsonEncode(_m)});
-    } catch (_) {}
+    final snapshot = jsonEncode(_m);
+    final write = _writeQueue.then((_) async {
+      try {
+        final saved = await _ch.invokeMethod<bool>(
+          'prefsWrite',
+          {'text': snapshot},
+        );
+        if (saved != true) {
+          debugPrint('Clario: preferences write was not confirmed.');
+        }
+      } catch (e, st) {
+        FlutterError.reportError(FlutterErrorDetails(
+          exception: e,
+          stack: st,
+          library: 'Clario preferences',
+          context: ErrorDescription('while saving local preferences'),
+        ));
+      }
+    });
+    _writeQueue = write;
+    await write;
   }
 
   int? getInt(String k) {
